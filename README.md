@@ -1,4 +1,4 @@
-# DanceShader
+# Dance Shader
 
 **Open `DanceShader.html` and click _Play demo_ in the Music panel to start the dance.** The dancer stands still until the music starts. The demo plays **Iron Vanguard** in **Contemporary** style.
 

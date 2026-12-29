@@ -121,3 +121,9 @@ The motion capture data was obtained from [mocap.cs.cmu.edu](https://mocap.cs.cm
 - Character and materials derived from `model_v2.glb`.
 - Demo track — **Iron Vanguard**. The app includes the full recording. The preview uses a short excerpt.
 - MP4 and WebM muxers by Vanilagy. License notices are included alongside the source.
+
+## License
+
+DanceShader is released under the [MIT License](LICENSE).
+
+`mp4-muxer.js` and `webm-muxer.js` keep the copyright notices in [mp4-muxer-LICENSE.txt](mp4-muxer-LICENSE.txt) and [webm-muxer-LICENSE.txt](webm-muxer-LICENSE.txt).

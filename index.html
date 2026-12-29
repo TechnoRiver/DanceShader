@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DanceShader — Motion studio 3.6</title>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="restart" viewBox="0 0 24 24"><path d="M4 4v7h7M4.5 10a8 8 0 1 1 1.2 7"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="pauseIcon" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="playIcon" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8Z"/></symbol>
+<symbol id="nextIcon" viewBox="0 0 24 24"><path fill="currentColor" d="M4 5v14l11-7Z"/><path d="M19 5v14"/></symbol>
+</defs></svg>
+<header>
+<div class="brand">
+<svg class="emblem" viewBox="0 0 42 36" aria-hidden="true"><path stroke="none" fill="currentColor" d="M1 32 14 4h6L7 32zm10 0L24 4h3a14 14 0 0 1 0 28h-2l3-6c8-1 10-12 0-15L18 32z"/></svg>
+<h1>DanceShader</h1><span>Motion studio · 3.6</span>
+</div>
+<div class="tools">
+<button id="reset" title="Reset the entire studio"><svg><use href="#restart"/></svg><span>Reset</span></button>
+<button class="primary" id="export"><svg><use href="#arrow"/></svg>Export</button>
+</div>
+</header>
+<main>
+<section id="player" aria-label="Dancer preview">
+<div id="stage">
+<canvas id="canvas" width="360" height="640" tabindex="0" aria-label="Dancing woman. Drag to orbit."></canvas>
+<div id="loading" role="status">Preparing the dancer…</div>
+</div>
+<div class="transport">
+<button id="play" title="Play Iron Vanguard (Space)" aria-label="Play"><svg><use href="#playIcon"/></svg></button>
+<button id="next" title="Remix motion" aria-label="Remix motion"><svg><use href="#nextIcon"/></svg></button>
+<div class="info"><strong id="playing">At rest</strong><span id="readout">9:16</span></div>
+<button id="full" title="Fullscreen (F)" aria-label="Fullscreen"><svg><use href="#expand"/></svg></button>
+</div>
+</section>
+<div class="control">
+<section class="block stylePanel">
+<div class="row heading"><h2>Dance style</h2>
+<div class="modeSelect" role="group" aria-label="Style mode"><button id="single" aria-pressed="true">Single</button><button id="follow" aria-pressed="false">Follow music</button></div></div>
+<div id="styles" role="group" aria-label="Select a dance style"></div>
+<div class="row styleFooter"><span id="styleNote" role="status"></span>
+<select id="phrase" aria-label="Reassess style every" hidden><option value="4" selected>4 beats</option><option value="8">8 beats</option><option value="16">16 beats</option></select></div>
+</section>
+
+<section class="block">
+<div class="row heading"><h2>Motion matching</h2>
+<button class="link" id="shuffle" title="Change the motion on the next transition">Remix ↻</button></div>
+<div class="channels"><label>Kick<output id="kickVal">100%</output><input id="kick" type="range" min="0" max="175" value="100" title="Knees and hip compression"><i></i></label><label>Attack<output id="attackVal">100%</output><input id="attack" type="range" min="0" max="175" value="100" title="Shoulder and wrist accents"><i></i></label><label>Energy<output id="energyVal">100%</output><input id="energy" type="range" min="0" max="175" value="100" title="Movement range and intensity"><i></i></label></div>
+<div class="accentHead"><span>Accent response</span><span id="cue">Listening</span></div>
+<div class="effects"><label title="Stronger foot lift and landing on heavy beat-aligned bass and drum hits"><i></i>Stomp<output id="stompVal">100%</output><input id="stomp" type="range" min="0" max="175" value="100"></label>
+<label title="Fast shoulder and arm response to abrupt treble attacks"><i></i>Snap<output id="snapVal">100%</output><input id="snap" type="range" min="0" max="175" value="100"></label>
+<label title="Arm and torso sweeps on sudden loudness changes"><i></i>Swing<output id="swingVal">100%</output><input id="swing" type="range" min="0" max="175" value="100"></label>
+<label title="Occasional side-to-side gestures on standout accents"><i></i>Head shake<output id="shakeVal">100%</output><input id="shake" type="range" min="0" max="175" value="100"></label>
+</div>
+<div class="row tempo"><label for="bpm">Tempo</label><span id="beats" aria-hidden="true"></span><output id="speed">112 BPM</output></div>
+<input id="bpm" type="range" min="60" max="180" value="112" step="0.1" aria-label="Dance tempo in beats per minute">
+</section>
+<section class="block music">
+<div class="row heading"><h2>Music</h2>
+<div class="tools"><button class="link" id="clearSong" hidden>Remove</button><button id="demo" class="link">Play demo</button><button id="addSong">+ Add MP3</button></div>
+<input type="file" id="file" accept=".mp3,.wav,.m4a,.ogg,audio/*" hidden></div>
+<p id="song" role="status">Demo · Iron Vanguard · 1:18</p>
+<div id="deck" hidden>
+<div class="row"><button id="rewind" title="Restart song" aria-label="Restart song"><svg><use href="#restart"/></svg></button>
+<input id="seek" type="range" min="0" max="1" step=".01" value="0" aria-label="Song position"><output id="clock">0:00</output></div>
+<div class="sliders">
+<label>Master gain <output id="strengthVal">100%</output><input id="strength" type="range" min="0" max="150" value="100"></label>
+<label>Beat offset <output id="offsetVal">0 ms</output><input id="offset" type="range" min="-500" max="500" step="5" value="0"></label>
+</div>
+</div></section>
+<section id="bandPanel" class="block">
+<div class="row heading"><h2>Limb response</h2>
+<label class="auto">Split by frequency<input id="split" type="checkbox" checked aria-controls="routing"><span></span></label></div>
+<p id="bandHint">Assign a sound to each arm and leg segment.</p>
+<div id="routing" hidden>
+<div class="routeRow routeHead"><span>Body part</span><span>Music source</span><span>Strength</span></div>
+<div id="routeRows"></div>
+<div class="row routeBottom"><small id="bandStatus">Both sides · Beat-locked steps</small><button class="link" id="resetBands">Reset bands</button></div>
+</div></section>
+<section class="block settings wardrobe">
+<div class="row heading"><h2>Character</h2><button class="link" id="original">Reset character</button></div>
+<div class="row"><label for="hair">Hair</label><select id="hair"><option value="0">Short bob</option><option value="1" selected>Long waves</option></select></div>
+<div class="row"><label for="dress">Outfit</label><select id="dress"><option value="0">T-shirt &amp; jeans</option><option value="1" selected>Teal maxi dress</option></select></div>
+<div class="sliders"><label>Motion smoothing <output id="smoothingVal">85%</output><input type="range" id="smoothing" min="0" max="100" value="85"></label><label>Hair &amp; cloth <output id="physicsVal">100%</output>
+<input type="range" id="physics" value="100" min="0" max="120"></label></div>
+<div class="windPanel">
+<label class="auto framing">Wind<input id="wind" type="checkbox" aria-controls="windSettings"><span></span></label>
+<div id="windSettings" class="sliders" hidden>
+<label>Strength <output id="windPowerVal">65%</output><input type="range" id="windPower" value="65" min="0" max="100"></label>
+<label>Direction<select id="windDir"><option value="1">To the right</option><option value="-1">To the left</option></select></label>
+</div>
+</div>
+<label class="auto framing">Curved subdivision<input id="subdiv" type="checkbox" checked><span></span></label>
+</section>
+<section class="block settings">
+<div class="row heading"><h2>Stage</h2><button id="home" class="link" title="Center the view">Reset view</button></div>
+<div class="row"><label id="backlabel">Backdrop</label><div id="swatches" aria-labelledby="backlabel"></div></div>
+<div class="row"><label for="quality">Render quality</label>
+<select id="quality"><option value="-1">Auto</option><option value="0">Draft · 360 × 640</option><option value="1">Standard · 540 × 960</option><option selected value="2">High · 720 × 1280</option><option value="3">Ultra · 1080 × 1920</option></select>
+</div>
+<div class="sliders">
+<label>Orbit <output id="angleVal">0°</output><input type="range" id="angle" min="-180" max="180" value="0" aria-label="Camera orbit"></label>
+<label>Zoom <output id="zoomVal">100%</output><input type="range" id="zoom" min="80" max="340" value="100" aria-label="Camera zoom"></label>
+</div>
+<div class="sliders"><label style="grid-column:1/-1">Camera height <output id="heightVal">84 cm</output><input type="range" id="height" min="12" max="160" value="84"></label></div>
+<label class="auto framing">Keep full figure in view<input id="fit" type="checkbox" checked><span></span></label>
+</section>
+<div class="hint"><kbd>R</kbd> Remix <kbd>Space</kbd> Play / pause <kbd>F</kbd> Fullscreen</div>
+</div>
+</main>
+<dialog id="saveBox">
+<form method="dialog"><h2>Export portrait</h2><button aria-label="Close" id="close">×</button></form>
+<div class="fields">
+<label>Format<select id="format"><option value="mp4">MP4 video</option><option value="webm">WebM video</option><option value="png">PNG image</option></select></label>
+<label>Resolution<select id="size"><option value="360">360 × 640</option><option value="540">540 × 960</option><option value="720" selected>720 × 1280</option><option value="1080">1080 × 1920</option></select></label>
+<label class="video">Seconds<input type="number" id="seconds" min="1" max="60" step="1" value="10"></label>
+<label class="video">Frame rate<select id="fps"><option>24</option><option selected>30</option><option>60</option></select></label>
+</div>
+<label class="include" id="audioRow" hidden><input type="checkbox" id="withAudio" checked> Include track audio</label>
+<p id="note"></p><progress id="bar" value="0" max="1" hidden></progress>
+<p id="message" role="status"></p>
+<div class="tools"><a id="again" hidden>Download again</a><button hidden id="cancel">Cancel</button><button class="primary" id="save">Render MP4</button></div>
+</dialog>
+<script src="music.js"></script><script src="anatomy.js"></script><script src="captures.js"></script><script src="demo.js"></script><script src="motion.js"></script><script src="figure.js"></script><script src="render.js"></script><script src="mp4-muxer.js"></script><script src="webm-muxer.js"></script><script src="studio.js"></script>
+</body></html>
